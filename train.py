@@ -200,8 +200,8 @@ def compute_consistency_loss(conf, loc, conf_flip, loc_flip, conf_consistency_cr
             4)
 
     else:
-        consistency_conf_loss = torch.cuda.FloatTensor([0])
-        consistency_loc_loss = torch.cuda.FloatTensor([0])
+        consistency_conf_loss = torch.zeros(1, dtype=conf.dtype, device=conf.device)
+        consistency_loc_loss = torch.zeros(1, dtype=conf.dtype, device=conf.device)
 
     consistency_loss = torch.div(consistency_conf_loss, 2) + consistency_loc_loss
     return consistency_loss
