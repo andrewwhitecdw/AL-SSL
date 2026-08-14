@@ -20,7 +20,6 @@ import torch
 import torch.utils.data as data
 import cv2
 import numpy as np
-import matplotlib.pyplot as plt
 from utils.augmentations import jaccard_numpy
 
 if sys.version_info[0] == 2:
@@ -28,7 +27,6 @@ if sys.version_info[0] == 2:
 else:
     import xml.etree.ElementTree as ET
 
-import matplotlib.pyplot as plt
 
 VOC_CLASSES = (  # always index 0
     'aeroplane', 'bicycle', 'bird', 'boat',
@@ -138,7 +136,7 @@ class VOCDetection(data.Dataset):
 
     def pull_item(self, index):
         img_id = self.ids[index]
-        colors = plt.cm.hsv(np.linspace(0, 1, 21)).tolist()
+
 
         target = ET.parse(self._annopath % img_id).getroot()
         img = cv2.imread(self._imgpath % img_id)
