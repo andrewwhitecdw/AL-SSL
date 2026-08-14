@@ -12,14 +12,19 @@ if module_path not in sys.path:
     sys.path.append(module_path)
 import random
 import pickle
-from torch.autograd import Variable
-from ssd import build_ssd
+
+import cv2
+import numpy as np
+import torch
 import torch.nn as nn
+from torch.autograd import Variable
+
+from ssd import build_ssd
 from data import *
 from data import VOC_CLASSES as labels1
 from data import COCO_CLASSES as labels_2
 from collections import defaultdict
-import random
+
 random.seed(314)
 torch.manual_seed(314)
 
