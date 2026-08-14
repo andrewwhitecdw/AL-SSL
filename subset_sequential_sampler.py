@@ -12,7 +12,9 @@ from copy import deepcopy
 
 
 class SubsetSequentialSampler(Sampler):
-    """Samples elements randomly from a given list of indices, without replacement.
+    """Samples elements sequentially from a given list of indices, without replacement.
+
+    The indices are returned in the order they are supplied, not shuffled.
     Arguments:
         indices (list): a list of indices
     """
