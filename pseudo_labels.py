@@ -65,7 +65,8 @@ def get_pseudo_labels(testset, net, labels, unlabeled_set=None, threshold=0.99, 
         # scale each detection back up to the image
         scale = torch.Tensor(image.shape[1::-1]).repeat(2)
 
-        for i in range(detections.size(1)):
+        # SSD stores the background class at index 0; real classes start at index 1.
+        for i in range(1, detections.size(1)):
             j = 0
             while detections[0, i, j, 0] >= threshold:
                 score = detections[0, i, j, 0]
