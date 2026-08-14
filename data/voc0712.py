@@ -265,11 +265,9 @@ class VOCDetection(data.Dataset):
             pts[3] /= width
             for i in range(len(pts)):
                 if pts[i] < 0:
-                    pts[i] = 0
-            if pts[0] > height:
-                pts[0] = height
-            if pts[2] > height:
-                pts[2] = height
+                    pts[i] = 0.0
+                if pts[i] > 1.0:
+                    pts[i] = 1.0
             label_idx = float(self.class_to_ind[name])
             pts.append(label_idx)
             res.append(pts)
