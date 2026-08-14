@@ -19,7 +19,6 @@ from data import *
 from data import VOC_CLASSES as labels1
 from data import COCO_CLASSES as labels_2
 from collections import defaultdict
-import random
 random.seed(314)
 torch.manual_seed(314)
 
