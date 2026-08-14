@@ -36,9 +36,13 @@ def predict_pseudo_labels(unlabeled_set, net_name, threshold=0.5, root='../tmp/V
                             transform=None)
  
     print("Doing PL")
-    net = build_ssd('test', 300, num_classes)  
-    net = nn.DataParallel(net)
-    net.load_state_dict(torch.load(net_name))
+    if isinstance(net_name, nn.Module):
+        net = net_name
+    else:
+        net = build_ssd('test', 300, num_classes)  
+        net = nn.DataParallel(net)
+        net.load_state_dict(torch.load(net_name))
+    net.eval()
     boxes = get_pseudo_labels(testset, net, labels, unlabeled_set=unlabeled_set, threshold=threshold, voc=voc)
     return boxes
 
