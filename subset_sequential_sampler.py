@@ -100,4 +100,4 @@ class BalancedSampler(Sampler):
         return (all_indices[i] for i in range(len(all_indices)))
 
     def __len__(self):
-        return len(self.new_list)
+        return len(self.supervised) * (1 + self.ratio)
