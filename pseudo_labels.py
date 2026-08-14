@@ -69,10 +69,7 @@ def get_pseudo_labels(testset, net, labels, unlabeled_set=None, threshold=0.99, 
             j = 0
             while detections[0, i, j, 0] >= threshold:
                 score = detections[0, i, j, 0]
-                if voc == 1:
-                    label_name = labels[i - 1]
-                else:
-                    label_name = labels[i - 1]
+                label_name = labels[i - 1]
                 pt = (detections[0, i, j, 1:5] * scale).cpu().numpy() 
                 j += 1
                 # sore as [prediction_confidence, label_id, label_name, height, width, bbox_coordiates in range [0, inf]
