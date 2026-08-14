@@ -237,13 +237,7 @@ class VOCDetection(data.Dataset):
         return torch.Tensor(self.pull_image(index)).unsqueeze_(0)
 
     def get_pseudo_label_indices(self):
-        pseudo_label_indices = []
-        if self.pseudo_labels is not None:
-            for key in self.pseudo_labels:
-                pseudo_label_indices.append(key)
-            return pseudo_label_indices
-        else:
-            return None
+        return list(self.pseudo_labels.keys()) if self.pseudo_labels is not None else []
 
     def get_bounding_box_indices(self):
         bounding_box_indices = []
