@@ -64,7 +64,7 @@ class BalancedSubsetSequentialSampler(Sampler):
         return (all_indices[i] for i in range(len(all_indices)))
 
     def __len__(self):
-        return len(self.len_supervised) + len(self.unsupervised)
+        return len(self.supervised) + len(self.unsupervised)
 
 
 class BalancedSampler(Sampler):
