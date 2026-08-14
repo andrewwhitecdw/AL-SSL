@@ -47,10 +47,13 @@ VOC_CLASSES = (  # always index 0
 
 def get_label_map(label_file):
     label_map = {}
-    labels = open(label_file, 'r')
-    for line in labels:
-        ids = line.split(',')
-        label_map[int(ids[0])] = int(ids[1])
+    with open(label_file, 'r') as labels:
+        for line in labels:
+            line = line.strip()
+            if not line:
+                continue
+            ids = line.split(',')
+            label_map[int(ids[0])] = int(ids[1])
     return label_map
 
 
