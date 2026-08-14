@@ -354,7 +354,6 @@ def main():
     supervised_dataset, supervised_data_loader, unsupervised_dataset, unsupervised_data_loader, indices, labeled_set, unlabeled_set = create_loaders(args)
     net, net_name = train(supervised_dataset, supervised_data_loader, args.cfg, labeled_set, supervised_dataset, indices)
 
-    net, _ = load_net_optimizer_multi(args.cfg)
     if not args.is_cluster:
         net = nn.DataParallel(net)
 
