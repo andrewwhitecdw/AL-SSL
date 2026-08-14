@@ -228,7 +228,7 @@ def train(dataset, data_loader, cfg, labeled_set, supervised_dataset, indices):
     # net, optimizer = load_net_optimizer_multi(cfg)
     criterion = MultiBoxLoss(cfg['num_classes'], 0.5, True, 0, True, 3, 0.5,
                              False, args.cuda)
-    conf_consistency_criterion = torch.nn.KLDivLoss(size_average=False, reduce=False).cuda()
+    conf_consistency_criterion = torch.nn.KLDivLoss(reduction='none').cuda()
 
     # loss counters
     print('Loading the dataset...')
