@@ -60,8 +60,7 @@ parser.add_argument('--cleanup', default=True, type=str2bool,
 
 args = parser.parse_args()
 
-if not os.path.exists(args.save_folder):
-    os.mkdir(args.save_folder)
+os.makedirs(args.save_folder, exist_ok=True)
 
 if torch.cuda.is_available():
     if args.cuda:
