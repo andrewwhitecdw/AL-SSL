@@ -266,7 +266,7 @@ def train(dataset, data_loader, cfg, labeled_set, supervised_dataset, indices):
             sup_image_binary_index = np.zeros([len(semis), 1])
 
             semis_index, new_semis = [], []
-            for iii, super_image in enumerate(range(len(semis))):
+            for super_image in range(len(semis)):
                 new_semis.append(int(semis[super_image]))
                 if (int(semis[super_image]) > 0):
                     sup_image_binary_index[super_image] = 1
